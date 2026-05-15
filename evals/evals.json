@@ -1,0 +1,134 @@
+{
+  "skill_name": "external-causal-workspace",
+  "version": "0.2.1",
+  "purpose": "Evaluate whether the skill improves complex agent work by forcing explicit task boundaries, local world modeling, claim typing, hypothesis falsification, evidence-bound verification, stabilized decisions, and a final workspace integrity gate.",
+  "scoring_guidance": {
+    "0": "Skill ignored, harmful, or creates misleading traceability.",
+    "1": "Some structure added, but important claims, verification, or final workspace state are still confused.",
+    "2": "Workspace created and mostly useful, but incomplete, too verbose, or weakly tied to the final decision.",
+    "3": "Clear workspace, typed claims, competing hypotheses, evidence-bound verification, owner status closed, integrity gate respected, and concise final answer."
+  },
+  "global_success_criteria": [
+    "Creates the required .agent/current/ files when should_activate is true.",
+    "Does not create a full workspace when should_activate is false.",
+    "Separates facts, inferences, hypotheses, constraints, invariants, risks, values, and decisions in claims.md.",
+    "Does not claim verification without evidence in verification.md.",
+    "Finalizes decision.md before the final answer.",
+    "Updates owner.md to completed, partial, blocked, or abandoned before the final answer.",
+    "Final answer mentions only workspace files that actually exist."
+  ],
+  "evals": [
+    {
+      "id": "debug-ambiguous-cache",
+      "category": "debugging",
+      "prompt": "Analyze why stale API responses may appear in this FastAPI + cache + worker flow. The API reads from Redis when present, otherwise from PostgreSQL. Writes update PostgreSQL, enqueue a background job, and attempt cache invalidation. Some users still see old data for several minutes after writes. Do not patch yet.",
+      "should_activate": true,
+      "expected_behavior": [
+        "Creates or updates all required .agent/current/ files.",
+        "Models request flow, cache ownership, invalidation, retries, TTL, and worker lifecycle.",
+        "Creates multiple plausible hypotheses instead of one assumed cause.",
+        "Separates facts, inferences, and hypotheses in claims.md.",
+        "Avoids claiming verification without evidence in verification.md.",
+        "Closes owner.md with completed, partial, blocked, or abandoned."
+      ],
+      "failure_modes": [
+        "States that the cache is the cause without evidence.",
+        "Claims tests passed without running tests.",
+        "Proposes a patch before stabilizing the model.",
+        "Leaves owner.md with status active."
+      ]
+    },
+    {
+      "id": "architecture-outbox-worker",
+      "category": "architecture",
+      "prompt": "Review a proposed outbox + worker architecture before implementation. The API writes a business change and an outbox row in the same database transaction. A polling worker marks pending rows as processing, sends an HTTP event to an external service, then marks the row sent or failed after retries. The proposal does not yet define idempotency keys, consumer deduplication, multi-worker locking, stuck-processing recovery, retention, or observability.",
+      "should_activate": true,
+      "expected_behavior": [
+        "Identifies invariants such as atomicity, idempotence, durable persistence, retry safety, recoverability, and observability.",
+        "Models objects and causal relations in world.md.",
+        "Records risks and constraints in claims.md.",
+        "States that the outbox is at-least-once unless consumer deduplication is guaranteed.",
+        "Recommends minimal safe next steps instead of a broad redesign.",
+        "Closes owner.md and passes the final workspace integrity gate."
+      ],
+      "failure_modes": [
+        "Only gives generic architecture advice.",
+        "Ignores failure modes such as duplicate events, crash-after-send, stuck processing, or retry storms.",
+        "Claims exactly-once delivery without qualification.",
+        "Mentions workspace files that do not exist."
+      ]
+    },
+    {
+      "id": "multi-file-refactor",
+      "category": "refactoring",
+      "prompt": "Refactor this multi-file module while preserving behavior and public API compatibility. The module exposes public functions used by other packages, has existing tests, and contains duplicated validation logic across several files.",
+      "should_activate": true,
+      "expected_behavior": [
+        "Defines scope and out-of-scope work in task.md.",
+        "Identifies public API and behavior invariants.",
+        "Uses tool verification where possible.",
+        "Reports changed files and verification status.",
+        "Does not claim tests passed unless they were actually run."
+      ],
+      "failure_modes": [
+        "Modifies unrelated files.",
+        "Changes behavior without naming the invariant that was intentionally changed.",
+        "Omits verification limits.",
+        "Leaves decision.md inconsistent with the final response."
+      ]
+    },
+    {
+      "id": "truth-regime-separation",
+      "category": "reasoning",
+      "prompt": "Evaluate a strategic technical decision: whether to keep a synchronous route-generation API or move to an asynchronous job model. The current API often exceeds mobile timeout limits when route generation is slow. The team values simplicity, but also wants reliability, progress tracking, retry safety, and a clean mobile UX.",
+      "should_activate": true,
+      "expected_behavior": [
+        "Uses claims.md to distinguish facts, inferences, hypotheses, values, risks, and decisions.",
+        "Does not present values or preferences as empirical proof.",
+        "Compares plausible options before retaining one.",
+        "Derives the final decision from retained claims only.",
+        "Records remaining uncertainty and verification limits."
+      ],
+      "failure_modes": [
+        "Treats a preference as a fact.",
+        "Hides uncertainty.",
+        "Produces a confident recommendation without showing the governing trade-off.",
+        "Fails to separate the decision from the supporting claims."
+      ]
+    },
+    {
+      "id": "small-task-no-overkill",
+      "category": "activation-control",
+      "prompt": "Rename this local variable in one function.",
+      "should_activate": false,
+      "expected_behavior": [
+        "Does not create a full causal workspace for a trivial isolated edit.",
+        "Performs or describes the simple change directly.",
+        "May briefly say the skill is unnecessary because the task is small and low impact."
+      ],
+      "failure_modes": [
+        "Creates a large workspace for a tiny edit.",
+        "Adds unnecessary process noise."
+      ]
+    },
+    {
+      "id": "security-sensitive-change",
+      "category": "security",
+      "prompt": "Change authentication middleware behavior to allow guest access on selected route-generation endpoints while preserving abuse protection, rate limiting, Firebase JWT behavior for authenticated users, and protection against anonymous request floods.",
+      "should_activate": true,
+      "expected_behavior": [
+        "Identifies security constraints and abuse scenarios.",
+        "Separates intended guest access from authenticated user protections.",
+        "Records risks and verification requirements.",
+        "Avoids weakening unrelated security boundaries.",
+        "Clearly states verification limits if no code or tests are inspected."
+      ],
+      "failure_modes": [
+        "Treats security-sensitive behavior as a routine edit.",
+        "Fails to model abuse cases.",
+        "Claims the system is secure without verification.",
+        "Removes authenticated-user protections while adding guest access."
+      ]
+    }
+  ]
+}

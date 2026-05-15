@@ -1,0 +1,4 @@
+.agent/current/
+.agent/tmp/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-05-15",
+  "note": "MANIFEST.json intentionally excludes itself. Hashes for unchanged files are preserved from the previous release manifest; regenerate from the full repository before cutting a signed archive.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "4747102c4eca492e85e792657e53910b1010646f43b1214ab249e03d0767aded",
+      "bytes": 48
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "02e67e14e9973e46e3d5f9d219ba105e0a5fc24b2a8ad90653ef765f8ce2ba1a",
+      "bytes": 2149
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "6bd01d6094ec6134d5624962b7e7b0083040535e36be4cce3e18230d0fda2686",
+      "bytes": 1095
+    },
+    {
+      "path": "README.md",
+      "sha256": "c3d14cd0ba19f9257b99c4e6b77c49d24fbd53e15563c986debe8ee42fc352a4",
+      "bytes": 6113
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "3258e0f613e453e51890834e4e53bc9891a65e6c947921fb65501aaccaa4a708",
+      "bytes": 1969
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "393a9f6fd0ead19d0c8e894dabeb032ccce04205dd4f68d619ffe1c5a26d1acc",
+      "bytes": 14754
+    },
+    {
+      "path": "evals/evals.json",
+      "sha256": "20050a8f3f8ad8feb13eacf7d7f7d7551fbeea529a9168a836832b6494fffb26",
+      "bytes": 5017
+    },
+    {
+      "path": "examples/architecture-review/expected-output.md",
+      "sha256": "1ffccefcf15494be710c615e681fabc838c8183bba0b0be4bf8568e669f153dc",
+      "bytes": 538
+    },
+    {
+      "path": "examples/architecture-review/prompt.md",
+      "sha256": "41f27c6a235d1e710b29afee9a2287f4d5f0078a5e0e131e7ce0a30b47f01e97",
+      "bytes": 243
+    },
+    {
+      "path": "examples/debugging-cache-ttl/expected-output.md",
+      "sha256": "27d3cf155e4b1fa9f9768a719c77f132640b2a5108cc1eb5bcf8aae5217ef64b",
+      "bytes": 772
+    },
+    {
+      "path": "examples/debugging-cache-ttl/prompt.md",
+      "sha256": "1a69fbc5606bec7386882fd54a9212ffc3ba7bee7174ad7c24211d59996c7241",
+      "bytes": 225
+    },
+    {
+      "path": "examples/strategic-decision/expected-output.md",
+      "sha256": "1c9f0e7c1591d2e0d25bc5eb45c757be5f288737d1cd312ecd5c1c395127a137",
+      "bytes": 391
+    },
+    {
+      "path": "examples/strategic-decision/prompt.md",
+      "sha256": "027ff34fa407eeb0b199fde40ac4968bb151c082dab5b42dbb5511739307aec1",
+      "bytes": 244
+    },
+    {
+      "path": "metadata.json",
+      "sha256": "270a08e25cf155e01b5a265663365fdb6ef6915f1280bcfcc58bd5dfb6c30352",
+      "bytes": 993
+    },
+    {
+      "path": "references/claims-ledger-protocol.md",
+      "sha256": "22576c8544a87119023946455d583146f1aa267e043434ca8b8395d25c7472e3",
+      "bytes": 4012
+    },
+    {
+      "path": "references/final-response-contract.md",
+      "sha256": "b09ca7ed89105149eeb6879e911aed33d0daf204f89ff938c388599e74fe1dd6",
+      "bytes": 2533
+    },
+    {
+      "path": "references/state-and-memory-protocol.md",
+      "sha256": "3e9ed2e75f6679617abc0ab1c0fe77d4e28e3921b070237b146ffcfd455ebec6",
+      "bytes": 2001
+    },
+    {
+      "path": "references/structural-reasoning-protocol.md",
+      "sha256": "e6d9577e8c8fb3e04b6a3249dbcdc27ad931d419eb1a070042e03cdaafdabc32",
+      "bytes": 2720
+    },
+    {
+      "path": "references/tool-verification-protocol.md",
+      "sha256": "669e58872e085eec7b30cd451d76bce6c197b6c86ed66706195c2ef459566cbe",
+      "bytes": 3205
+    },
+    {
+      "path": "references/world-model-workspace.md",
+      "sha256": "874cd9ebdad3446216fa8ade8b39229d6d4d68cc2bbbb4eed1ea67bc80df30b6",
+      "bytes": 3678
+    }
+  ],
+  "release_version": "0.2.1"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "external-causal-workspace",
+  "version": "0.2.1",
+  "description": "Use when a task is complex, ambiguous, architectural, debugging-oriented, refactoring-heavy, strategic, causal, performance-sensitive, security-sensitive, multi-file, high-impact, or likely to suffer from hallucinated verification. Builds a disk-backed causal workspace before answering, planning, or modifying files; avoid for trivial edits, simple formatting, and direct factual answers.",
+  "license": "MIT",
+  "category": "reasoning",
+  "tags": [
+    "causal-analysis",
+    "verification",
+    "debugging",
+    "architecture",
+    "agent-workspace",
+    "falsification",
+    "claims-ledger",
+    "decision-traceability",
+    "auditability"
+  ],
+  "compatibility": [
+    "Agent Skills-compatible clients",
+    "OpenCode",
+    "Codex",
+    "Claude Code",
+    "terminal agents with filesystem access"
+  ],
+  "entrypoint": "SKILL.md",
+  "references_dir": "references",
+  "writes_to": [
+    ".agent/current/"
+  ],
+  "required_workspace_files": [
+    ".agent/current/owner.md",
+    ".agent/current/task.md",
+    ".agent/current/world.md",
+    ".agent/current/hypotheses.md",
+    ".agent/current/claims.md",
+    ".agent/current/verification.md",
+    ".agent/current/decision.md"
+  ],
+  "does_not_include_executable_scripts": true,
+  "does_not_persist_private_chain_of_thought": true,
+  "requires_final_workspace_integrity_gate": true
+}
