@@ -4,17 +4,29 @@ name: external-causal-workspace
 description: Use when a task is complex, ambiguous, architectural, debugging-oriented, refactoring-heavy, strategic, causal, performance-sensitive, security-sensitive, multi-file, high-impact, or likely to suffer from hallucinated verification. Builds a disk-backed causal workspace before answering, planning, or modifying files; avoid for trivial edits, simple formatting, and direct factual answers.
 license: MIT
 compatibility: Agent Skills-compatible clients with filesystem read/write access. Designed for OpenCode, Codex, Claude Code, and terminal agents.
+tags:
+  - agent-skills
+  - llm-agents
+  - ai-agents
+  - coding-agents
+  - opencode
+  - codex
+  - claude-code
+  - software-architecture
+  - debugging
+  - verification
+  - ai-observability
+  - decision-traceability
+  - causal-reasoning
+  - claims-ledger
+compatibility:
+  - OpenCode
+  - Codex CLI
+  - Claude Code
 metadata:
   version: "0.2.1"
   category: reasoning
-  tags:
-    - causal-analysis
-    - verification
-    - debugging
-    - architecture
-    - agent-workspace
-    - falsification
-    - claims-ledger
+---
 ---
 
 # External Causal Workspace Skill
